@@ -1,0 +1,32 @@
+.schedule-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.week-selector {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.export-button {
+  margin-left: 20px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  text-align: center;
+  font-weight: bold;
+}
+
+td.mat-cell {
+  text-align: center;
+  padding: 8px;
+}

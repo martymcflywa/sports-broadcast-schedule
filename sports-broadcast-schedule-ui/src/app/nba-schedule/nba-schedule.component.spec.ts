@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { NbaScheduleComponent } from './nba-schedule.component';
+
+describe('NbaScheduleComponent', () => {
+  let component: NbaScheduleComponent;
+  let fixture: ComponentFixture<NbaScheduleComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [NbaScheduleComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(NbaScheduleComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
