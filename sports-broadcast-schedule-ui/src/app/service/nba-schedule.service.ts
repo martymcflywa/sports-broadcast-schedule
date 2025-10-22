@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {NbaBroadcastSchedule} from 'nba-schedule-common/src';
+import {NbaBroadcastSchedule} from 'sports-broadcast-schedule-common/src';
 
 @Injectable({
   providedIn: 'root',

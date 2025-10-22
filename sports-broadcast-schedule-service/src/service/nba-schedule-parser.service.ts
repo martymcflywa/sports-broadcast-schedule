@@ -3,7 +3,7 @@ import {
   GameDate,
   LeagueSchedule,
   ScheduleRoot,
-} from 'nba-schedule-common/src';
+} from 'sports-broadcast-schedule-common/src';
 
 export function parseScheduleRoot(json: any): ScheduleRoot {
   return {

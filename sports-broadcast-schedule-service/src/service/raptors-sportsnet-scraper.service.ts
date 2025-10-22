@@ -1,7 +1,7 @@
 import {catchError, from, map, Observable, shareReplay, throwError} from 'rxjs';
 import axios from 'axios';
 import {JSDOM} from 'jsdom';
-import {GameBroadcast} from 'nba-schedule-common/src';
+import {GameBroadcast} from 'sports-broadcast-schedule-common/src';
 import {getIsoDateFromSportsnetDateString} from './date-time.service';
 import {requestHeaders} from '../shared/request-headers';
 

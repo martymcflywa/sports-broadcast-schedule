@@ -5,7 +5,7 @@ import {
   NbaBroadcastSchedule,
   ScheduleRoot,
   Team,
-} from 'nba-schedule-common/src';
+} from 'sports-broadcast-schedule-common/src';
 import {combineLatest, forkJoin, map, Observable} from 'rxjs';
 import {getIsoDateFromGame} from './date-time.service';
 

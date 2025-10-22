@@ -5,7 +5,7 @@ import {
   GameBroadcast,
   NbaBroadcastSchedule,
   Week,
-} from 'nba-schedule-common/src';
+} from 'sports-broadcast-schedule-common/src';
 import {AsyncPipe, DatePipe, NgForOf, NgIf} from '@angular/common';
 import {MatFormField, MatLabel} from '@angular/material/input';
 import {MatSelect} from '@angular/material/select';

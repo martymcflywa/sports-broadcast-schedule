@@ -1,5 +1,5 @@
 import moment from 'moment-timezone';
-import {Game} from 'nba-schedule-common/src';
+import {Game} from 'sports-broadcast-schedule-common/src';
 import {
   yearEnd,
   yearStart,

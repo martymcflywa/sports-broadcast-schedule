@@ -1,5 +1,5 @@
 {
-  "name": "nba-schedule-service",
+  "name": "sports-broadcast-schedule-service",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -28,7 +28,7 @@
     "jsdom": "^26.0.0",
     "moment": "^2.30.1",
     "moment-timezone": "^0.5.48",
-    "nba-schedule-common": "file:../nba-schedule-common",
+    "sports-broadcast-schedule-common": "file:../sports-broadcast-schedule-common",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {

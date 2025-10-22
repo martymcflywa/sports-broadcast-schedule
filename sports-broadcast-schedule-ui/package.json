@@ -1,5 +1,5 @@
 {
-  "name": "nba-schedule",
+  "name": "sports-broadcast-schedule-ui",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -28,7 +28,7 @@
     "@angular/platform-browser-dynamic": "^19.2.4",
     "@angular/router": "^19.2.4",
     "date-fns": "^4.1.0",
-    "nba-schedule-common": "file:../nba-schedule-common",
+    "sports-broadcast-schedule-common": "file:../sports-broadcast-schedule-common",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

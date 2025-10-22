@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Observable, take} from 'rxjs';
-import {Week} from 'nba-schedule-common/src';
+import {Week} from 'sports-broadcast-schedule-common/src';
 import {BroadcasterService} from './broadcaster.service';
 import {format, parseISO} from 'date-fns';
 import {seasonYear} from '../model/season-year';

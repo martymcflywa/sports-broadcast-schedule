@@ -2,7 +2,7 @@ import {catchError, from, map, Observable, shareReplay, throwError} from 'rxjs';
 import axios from 'axios';
 import {JSDOM} from 'jsdom';
 import {getIsoDateFromTsnDateString} from './date-time.service';
-import {GameBroadcast} from 'nba-schedule-common/src';
+import {GameBroadcast} from 'sports-broadcast-schedule-common/src';
 import {requestHeaders} from '../shared/request-headers';
 
 export function scrapeRaptorsTsnCached$(

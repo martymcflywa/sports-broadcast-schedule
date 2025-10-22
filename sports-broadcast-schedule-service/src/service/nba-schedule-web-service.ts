@@ -1,5 +1,5 @@
 import {from, map, Observable, shareReplay} from 'rxjs';
-import {ScheduleRoot} from 'nba-schedule-common/src';
+import {ScheduleRoot} from 'sports-broadcast-schedule-common/src';
 import axios from 'axios';
 import {requestHeaders} from '../shared/request-headers';
 import {parseScheduleRoot} from './nba-schedule-parser.service';
