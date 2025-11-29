@@ -8,6 +8,9 @@ export class BroadcasterService {
     if (!originalName) {
       return '';
     }
+    if (originalName.includes('/')) {
+      originalName = originalName.split('/')[0];
+    }
     if (originalName.startsWith('TNT')) {
       return 'TNT';
     }
@@ -64,6 +67,12 @@ export class BroadcasterService {
     }
     if (originalName.startsWith('KUNP') || originalName.startsWith('KATU')) {
       return 'KUNP';
+    }
+    if (originalName.includes('YES')) {
+      return 'YES';
+    }
+    if (originalName === 'Gotham') {
+      return 'MSG';
     }
     return originalName;
   }
