@@ -7,7 +7,7 @@ import {NbaBroadcastSchedule} from 'sports-broadcast-schedule-common/src';
   providedIn: 'root',
 })
 export class NbaScheduleService {
-  private apiUrl = 'http://localhost:3000/api/schedule/nba';
+  private apiUrl = '/api/schedule/nba';
 
   constructor(private http: HttpClient) {}
 
