@@ -95,7 +95,7 @@ function pushGameBroadcast(
   game: Game,
   raptorsBroadcasts: Map<string, string>,
 ): NbaBroadcastSchedule {
-  if (!team.teamName && game.gameStatusText === 'TBD') {
+  if (!team.teamName || game.gameStatusText === 'TBD') {
     return handleTbdGames(schedule, weekName, game);
   }
 
