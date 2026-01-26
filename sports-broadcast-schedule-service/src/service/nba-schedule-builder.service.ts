@@ -119,8 +119,18 @@ function pushGameBroadcast(
   }
 
   if (!broadcaster) {
-    broadcaster =
-      game.broadcasters.nationalTvBroadcasters[0]?.broadcasterDisplay;
+    const nationalBroadcasters = game.broadcasters.nationalTvBroadcasters;
+    broadcaster = nationalBroadcasters[0]?.broadcasterDisplay;
+    // Handle Telemundo broadcaster. Use next in the list.
+    if (broadcaster === 'Telemundo') {
+      console.warn(
+        `${weekName} ${isoDate}: Broadcaster for ${teamKey} is Telemundo`,
+      );
+      broadcaster = undefined;
+      if (nationalBroadcasters.length > 1) {
+        broadcaster = nationalBroadcasters[1]?.broadcasterDisplay;
+      }
+    }
   }
 
   if (!broadcaster) {
