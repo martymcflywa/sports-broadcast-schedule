@@ -26,6 +26,7 @@ export function getIsoDateFromTsnDateString(dateString: string): string {
     'dddd, MMM. D, YYYY',
     'dddd, MMMM D, YYYY',
     'dddd, MMMM. D, YYYY',
+    'dddd, MMMM DD, YYYY'
   ];
   let parsedDate = moment(dateString, formats, true);
 

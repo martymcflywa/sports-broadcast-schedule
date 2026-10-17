@@ -1,7 +1,7 @@
 import {from, map, Observable, shareReplay} from 'rxjs';
 import {ScheduleRoot} from 'sports-broadcast-schedule-common/src';
 import axios from 'axios';
-import {requestHeaders} from '../shared/request-headers';
+import {nbaRequestHeaders} from '../shared/request-headers';
 import {parseScheduleRoot} from './nba-schedule-parser.service';
 
 export function getScheduleRootCached$(url: string): Observable<ScheduleRoot> {
@@ -9,7 +9,7 @@ export function getScheduleRootCached$(url: string): Observable<ScheduleRoot> {
 }
 
 export function getScheduleRoot(url: string): Observable<ScheduleRoot> {
-  return from(axios.get<never>(url, {headers: requestHeaders})).pipe(
+  return from(axios.get<never>(url, {headers: nbaRequestHeaders})).pipe(
     map(resp => parseScheduleRoot(resp.data)),
   );
 }

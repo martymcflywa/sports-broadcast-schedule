@@ -140,7 +140,7 @@ function pushGameBroadcast(
 
     switch (teamKey) {
       case 'San Antonio Spurs':
-        broadcaster = 'FanDuel Sports Network - Southwest';
+        broadcaster = 'DAZN-SAS';
         console.warn(`${teamKey} using default broadcaster ${broadcaster}`);
         break;
       default:
