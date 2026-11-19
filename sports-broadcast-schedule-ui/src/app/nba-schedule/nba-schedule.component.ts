@@ -6,7 +6,7 @@ import {
   NbaBroadcastSchedule,
   Week,
 } from 'sports-broadcast-schedule-common/src';
-import {AsyncPipe, DatePipe, NgForOf, NgIf} from '@angular/common';
+import {AsyncPipe, DatePipe} from '@angular/common';
 import {MatFormField, MatLabel} from '@angular/material/input';
 import {MatSelect} from '@angular/material/select';
 import {MatOption} from '@angular/material/core';
@@ -30,7 +30,6 @@ import {ExportScheduleService} from '../service/export-schedule.service';
 @Component({
   selector: 'app-nba-schedule',
   imports: [
-    NgIf,
     AsyncPipe,
     MatFormField,
     MatSelect,
@@ -38,7 +37,6 @@ import {ExportScheduleService} from '../service/export-schedule.service';
     MatOption,
     MatFormField,
     MatFormField,
-    NgForOf,
     MatTable,
     MatColumnDef,
     DatePipe,

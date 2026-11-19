@@ -1,47 +1,67 @@
-<div class="schedule-container" *ngIf="{
-  weeks: weeks$ | async,
-  schedule: selectedWeek$ | async,
-  dates: gameDates$ | async
-} as data">
-
-  <!-- Week Selection Dropdown -->
-  <mat-form-field appearance="fill" class="week-selector">
-    <mat-label>Select Week</mat-label>
-    <mat-select [(value)]="selectedWeek" (selectionChange)="onWeekSelect($event.value)">
-      <mat-option *ngFor="let week of data.weeks" [value]="week">
-        {{ week }}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-
-  <button mat-fab
-          class="export-button"
-          aria-label="Export as csv"
-          color="primary"
-          (click)="onExportAsCsv()">
-    <mat-icon>download</mat-icon>
-  </button>
-
-  <!-- Schedule Table -->
-  <div class="table-container" *ngIf="data.schedule && data.dates">
-    <table mat-table [dataSource]="getTableDataSource(data.schedule)" class="mat-elevation-z8">
-
-      <!-- Team Column -->
-      <ng-container matColumnDef="team">
-        <th mat-header-cell *matHeaderCellDef> Team </th>
-        <td mat-cell *matCellDef="let element"> {{element.team}} </td>
-      </ng-container>
-
-      <!-- Date Columns (dynamic) -->
-      <ng-container *ngFor="let date of data.dates" [matColumnDef]="date">
-        <th mat-header-cell *matHeaderCellDef> {{ date | date }} </th>
-        <td mat-cell *matCellDef="let element">
-          {{ getBroadcasterForDate(element.games, date) }}
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="getDisplayedColumns(data.dates)"></tr>
-      <tr mat-row *matRowDef="let row; columns: getDisplayedColumns(data.dates);"></tr>
-    </table>
+@if (
+  {
+    weeks: weeks$ | async,
+    schedule: selectedWeek$ | async,
+    dates: gameDates$ | async,
+  };
+  as data
+) {
+  <div class="schedule-container">
+    <!-- Week Selection Dropdown -->
+    <mat-form-field appearance="fill" class="week-selector">
+      <mat-label>Select Week</mat-label>
+      <mat-select
+        [(value)]="selectedWeek"
+        (selectionChange)="onWeekSelect($event.value)"
+      >
+        @for (week of data.weeks; track week) {
+          <mat-option [value]="week">
+            {{ week }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button
+      mat-fab
+      class="export-button"
+      aria-label="Export as csv"
+      color="primary"
+      (click)="onExportAsCsv()"
+    >
+      <mat-icon>download</mat-icon>
+    </button>
+    <!-- Schedule Table -->
+    @if (data.schedule && data.dates) {
+      <div class="table-container">
+        <table
+          mat-table
+          [dataSource]="getTableDataSource(data.schedule)"
+          class="mat-elevation-z8"
+        >
+          <!-- Team Column -->
+          <ng-container matColumnDef="team">
+            <th mat-header-cell *matHeaderCellDef>Team</th>
+            <td mat-cell *matCellDef="let element">{{ element.team }}</td>
+          </ng-container>
+          <!-- Date Columns (dynamic) -->
+          @for (date of data.dates; track date) {
+            <ng-container [matColumnDef]="date">
+              <th mat-header-cell *matHeaderCellDef>{{ date | date }}</th>
+              <td mat-cell *matCellDef="let element">
+                {{ getBroadcasterForDate(element.games, date) }}
+              </td>
+            </ng-container>
+          }
+          <tr
+            mat-header-row
+            *matHeaderRowDef="getDisplayedColumns(data.dates)"
+          ></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: getDisplayedColumns(data.dates)"
+          ></tr>
+        </table>
+      </div>
+    }
   </div>
-</div>
+}
