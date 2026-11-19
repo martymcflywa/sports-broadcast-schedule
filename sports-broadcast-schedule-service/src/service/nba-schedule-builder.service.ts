@@ -111,8 +111,8 @@ function pushGameBroadcast(
   const isoDate = getIsoDateFromGame(game);
   let broadcaster: string | undefined =
     team === game.homeTeam
-      ? game.broadcasters.homeTvBroadcasters[0]?.broadcasterDisplay
-      : game.broadcasters.awayTvBroadcasters[0]?.broadcasterDisplay;
+      ? game.broadcasters.homeTvBroadcasters[0]?.broadcasterAbbreviation
+      : game.broadcasters.awayTvBroadcasters[0]?.broadcasterAbbreviation;
 
   if (team.teamName === 'Raptors') {
     broadcaster = getRaptorsBroadcastByDate(isoDate, raptorsBroadcasts);
